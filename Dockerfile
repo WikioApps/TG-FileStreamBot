@@ -1,12 +1,12 @@
 FROM alpine:3.21
 
-RUN apk add --no-cache ca-certificates curl tar \
+RUN apk add --no-cache ca-certificates curl \
     && ARCH=$(uname -m) \
     && if [ "$ARCH" = "x86_64" ]; then FSB_ARCH="amd64"; else FSB_ARCH="arm64"; fi \
-    && curl -fSL "https://github.com/EverythingSuckz/TG-FileStreamBot/releases/download/v3.2.0/TG-FileStreamBot-v3.2.0-linux-${FSB_ARCH}.tar.gz" \
-       | tar -xz -C /usr/local/bin \
+    && curl -fSL "https://github.com/WikioApps/TG-FileStreamBot-GoLang/releases/download/latest/fsb-linux-${FSB_ARCH}" \
+       -o /usr/local/bin/fsb \
     && chmod +x /usr/local/bin/fsb \
-    && apk del curl tar
+    && apk del curl
 
 WORKDIR /tmp
 EXPOSE 8080
