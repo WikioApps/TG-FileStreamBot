@@ -1,8 +1,8 @@
 FROM alpine:3.21
 
-COPY internal /tmp/internal
+ADD https://github.com/WikioApps/TG-FileStreamBot-GoLang/releases/expanded_assets/latest /tmp/release.html
 
-RUN rm -rf /tmp/internal \
+RUN rm -f /tmp/release.html \
     && apk add --no-cache ca-certificates curl \
     && ARCH=$(uname -m) \
     && if [ "$ARCH" = "x86_64" ]; then FSB_ARCH="amd64"; else FSB_ARCH="arm64"; fi \
